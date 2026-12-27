@@ -17,7 +17,7 @@ need to; tools and university access can be set up later if necessary.
    review multi-file or agent changes.
 4. [A first look at the terminal](04-terminal-basics.md) — a few safe commands
    to help you feel oriented. This is preparation, not a replacement for
-   Nancy's command-line workshop.
+   the command-line workshop.
 5. [Git: save and share changes](05-git-basics.md) — understand the basic
    save-and-sync cycle.
 6. [UEA VPN and Hali HPC access](06-uea-and-hpc.md) — what to check, and where

@@ -1,8 +1,8 @@
 # 4. A first look at the terminal
 
-This is a short orientation, not a full command-line course. Nancy's workshop
-is the place to practise and ask questions. You can read this page without
-running any command.
+This is a short orientation, not a full command-line course. The command-line
+workshop is the place to practise and ask questions. You can read this page
+without running any command.
 
 ## What is a terminal?
 
@@ -48,7 +48,7 @@ Your instructor can show the exact syntax for your shell.
 
 ## More practice
 
-Use Nancy's workshop for hands-on navigation, file operations, and
+Use the command-line workshop for hands-on navigation, file operations, and
 course-specific command-line practice. For additional reference, the
 [official Git Bash documentation](https://gitforwindows.org/) may help
 Windows users; macOS users can consult

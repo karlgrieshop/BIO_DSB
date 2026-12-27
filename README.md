@@ -8,8 +8,8 @@ single Jupyter notebook. Individual instructors may add notebooks if useful.
 
 ## Start here
 
-1. Use [Biostatistics basics](00_Biostats_basics/) as an optional reference
-   alongside the introductory lecture; it is not a separate workshop.
+1. Use [Biostatistics basics](00_Biostats_basics/) as an optional R reference
+   for future use. It is not a workshop and its content is not on the final test.
 2. Before the command-line workshop, complete
    [Bioinformatics onboarding](00_Bioinformatics_Onboarding/).
 3. Follow the relevant workshop guide below and your instructor's directions.
@@ -18,14 +18,14 @@ single Jupyter notebook. Individual instructors may add notebooks if useful.
 
 | Materials | Topic | Status |
 |---|---|---|
-| [01 Ordination](01_Ordination/) | Ordination in R | To be added by Doug Yu |
-| [02 Command-line basics](02_Command_line_basics/) | Command line and HPC | To be added by Nancy Bird |
+| [01 Ordination](01_Ordination/) | Ordination in R | To be added |
+| [02 Command-line basics](02_Command_line_basics/) | Command line and HPC | To be added |
 | [03 BED overlap](03_BED_overlap/) | Genomic intervals, standard tools and SLURM | Adapted workshop |
-| [04 Read mapping](04_Read_mapping/) | Read mapping and interactive HPC | To be added by Anders Bergström |
-| [05 RNA-seq I](05_RNA-Seq_i/) | Processing raw RNA-seq data | To be added by Sally Warring |
-| [06 RNA-seq II](06_RNA-Seq_ii/) | Analysing RNA-seq data | To be added by Sally Warring |
+| [04 Read mapping](04_Read_mapping/) | Read mapping and interactive HPC | To be added |
+| [05 RNA-seq I](05_RNA-Seq_i/) | Processing raw RNA-seq data | To be added |
+| [06 RNA-seq II](06_RNA-Seq_ii/) | Analysing RNA-seq data | To be added |
 | [07 Metagenomics I](07_Metagenomics_i/) | Shotgun metagenomics | Adapted; HPC paths and scripts need instructor review |
-| [08 Metagenomics II](08_Metagenomics_ii/) | Metagenomics visualisation | To be added by Chuen Zhang Lee |
+| [08 Metagenomics II](08_Metagenomics_ii/) | Metagenomics visualisation | To be added |
 
 Empty workshop directories are placeholders, not exercises. The numbering
 identifies materials, not necessarily their chronological order: the tentative
