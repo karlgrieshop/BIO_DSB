@@ -1,0 +1,9 @@
+# Workshop inputs and generated outputs
+data/*.bed
+output/*
+logs/*
+
+# Keep directory placeholders
+!data/.gitkeep
+!output/.gitkeep
+!logs/.gitkeep
