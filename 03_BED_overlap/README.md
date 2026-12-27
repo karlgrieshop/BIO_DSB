@@ -26,7 +26,7 @@ including command-line basics, SSH keys, and HPC access:
 
 You will need:
 
-- Bash and standard Unix tools (`awk`, `sort`, `sha256sum`, `wc`)
+- Bash and standard Unix tools (`awk`, `sort`, `wc`)
 - `bedtools` locally or loaded as a module on the HPC
 - IGV desktop or the [IGV web application](https://igv.org/app/)
 - A UEA HPC account and SSH access for the workshop HPC workflow

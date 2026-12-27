@@ -32,6 +32,8 @@ identifies materials, not necessarily their chronological order: the tentative
 2026–27 schedule lists read mapping on 9 February and BED overlap on
 11 February. Check the confirmed timetable.
 
+For inspiration, see the [group project ideas](09_Group_projects/).
+
 ## What we are learning
 
 We will apply computational tools to biological data, develop computational
