@@ -4,7 +4,7 @@
 # Type     : Example script
 # Purpose  : Teach common data-manipulation tasks using the
 #            tidyverse (dplyr + tidyr).  All data are created
-#            in-script. The optional GTF section needs a local file.
+#            in-script so no external files are needed.
 #
 # Packages : tidyverse  (install with: install.packages("tidyverse"))
 #
@@ -67,11 +67,10 @@ print(tidy_data)
 
 #____ Mutating – creating new columns ----
 
-# Compute log2 fold-change (B vs A) and a pass/fail flag
+# Create a difference and a mean for each row
 gene_data <- gene_data |>
   mutate(
-    log2FC      = log2(expr_B / expr_A),        # fold-change on log scale
-    DE          = abs(log2FC) > 0.5,            # TRUE = differentially expressed
+    change      = expr_B - expr_A,              # condition B minus A
     mean_expr   = (expr_A + expr_B) / 2         # average expression
   )
 
@@ -88,7 +87,7 @@ summary_by_bias <- gene_data |>
     n          = n(),
     mean_A     = mean(expr_A),
     mean_B     = mean(expr_B),
-    prop_DE    = mean(DE),      # proportion differentially expressed
+    mean_change = mean(change),
     .groups    = "drop"         # ungroup after summarise
   )
 
@@ -98,7 +97,7 @@ print(summary_by_bias)
 # Two-level grouping: sex_bias x tissue
 summary_2way <- gene_data |>
   group_by(sex_bias, tissue) |>
-  summarise(n = n(), mean_logFC = mean(log2FC), .groups = "drop")
+  summarise(n = n(), mean_change = mean(change), .groups = "drop")
 
 cat("\nTwo-way summary:\n")
 print(summary_2way)
@@ -148,13 +147,13 @@ annotated |> select(gene_id, sex_bias, description) |> print()
 
 #____ Sorting and slicing ----
 
-# Top 5 genes by absolute log2 fold-change
+# Top 5 genes by absolute difference between conditions
 top5 <- gene_data |>
-  arrange(desc(abs(log2FC))) |>   # sort descending
+  arrange(desc(abs(change))) |>   # sort descending
   slice_head(n = 5) |>
-  select(gene_id, sex_bias, log2FC)
+  select(gene_id, sex_bias, change)
 
-cat("\nTop 5 DE genes by |log2FC|:\n")
+cat("\nTop 5 genes by absolute difference:\n")
 print(top5)
 
 
@@ -178,129 +177,6 @@ print(genes_with_1)
 # Use relative or project-relative paths – never hard-code /Users/...
 # Uncomment the line below to actually write the file:
 # write_csv(gene_data, "data/gene_data_processed.csv")
-
-
-# ============================================================
-# Bonus: FlyBase ID -> Gene Symbol mapping (local GTF approach)
-# ============================================================
-# Purpose  : Show how to convert FlyBase gene IDs (e.g. FBgn0000317)
-#            to readable gene symbols using a local GTF file.
-#
-# This pattern is common when working with Drosophila melanogaster
-# data where analysis tools return FlyBase IDs but you need gene
-# symbols for interpretation or plotting.
-#
-# Approach : Parse a local D. melanogaster GTF to build a gene_reference
-#            table (FlyBaseID, Fly.Symbol, gene_biotype, chromosome, …),
-#            then join analysis results against that table.  No internet
-#            connection is required after the GTF is available locally.
-#
-# GTF path : Set DMEL_GTF to the path of a local GTF matching your data,
-#            or edit GTF_PATH below. This optional section is skipped if absent.
-#            A fuller snippet is available in the linked lab resources.
-#
-# Package  : dplyr (part of tidyverse – already loaded above)
-# ============================================================
-
-# --- 1. Set GTF path -------------------------------------------------------
-# Option A: add to ~/.Renviron and restart R:
-#   DMEL_GTF=/path/to/your/reference.gtf.gz
-#
-# Option B: edit the fallback path below.
-GTF_PATH <- Sys.getenv("DMEL_GTF", unset = "")
-
-gtf_available <- file.exists(GTF_PATH)
-if (!gtf_available) {
-  message(
-    "GTF file not found – skipping FlyBase ID mapping section.\n",
-    "  Set DMEL_GTF in ~/.Renviron or edit GTF_PATH above."
-  )
-}
-
-if (gtf_available) {
-
-  # --- 2. Helper: extract a named attribute from GTF attribute strings ----
-  # Each attribute string looks like:
-  #   gene_id "FBgn0000317"; gene_name "cn"; gene_biotype "protein_coding"; ...
-  extract_gtf_attr <- function(attr_vec, attr_name) {
-    pattern  <- paste0(attr_name, ' "([^"]*)"')
-    m        <- regexpr(pattern, attr_vec, perl = TRUE)
-    val      <- rep(NA_character_, length(attr_vec))
-    hit      <- m > 0L
-    if (any(hit)) {
-      matched  <- regmatches(attr_vec[hit],
-                             regexpr(pattern, attr_vec[hit], perl = TRUE))
-      val[hit] <- sub(pattern, "\\1", matched, perl = TRUE)
-    }
-    val
-  }
-
-  # --- 3. Parse GTF and build gene_reference --------------------------------
-  message("Reading GTF: ", basename(GTF_PATH), " ...")
-  gtf_raw <- read.table(
-    GTF_PATH,
-    sep              = "\t",
-    header           = FALSE,
-    comment.char     = "#",
-    quote            = "",
-    stringsAsFactors = FALSE,
-    col.names        = c("chromosome", "source", "feature",
-                         "start", "end", "score", "strand",
-                         "frame", "attributes")
-  )
-  gene_rows <- gtf_raw[gtf_raw$feature == "gene", ]
-
-  gene_reference <- data.frame(
-    FlyBaseID    = extract_gtf_attr(gene_rows$attributes, "gene_id"),
-    Fly.Symbol   = extract_gtf_attr(gene_rows$attributes, "gene_name"),
-    gene_biotype = extract_gtf_attr(gene_rows$attributes, "gene_biotype"),
-    chromosome   = gene_rows$chromosome,
-    start        = gene_rows$start,
-    end          = gene_rows$end,
-    strand       = gene_rows$strand,
-    stringsAsFactors = FALSE
-  )
-
-  cat("\nGene reference (first 6 rows):\n")
-  print(head(gene_reference))
-
-  # --- 4. Toy FlyBase IDs (replace with your own) ---------------------------
-  flybase_ids <- c(
-    "FBgn0000317",   # cinnabar (cn)
-    "FBgn0001112",   # Hsp70Aa
-    "FBgn0003996",   # white (w)
-    "FBgn0010909",   # Actin5C
-    "FBgn9999999"    # deliberately invalid -> shows NA handling below
-  )
-
-  # Simulate a small results table (e.g. from a DE analysis)
-  fly_results <- tibble(
-    FlyBaseID = flybase_ids,
-    log2FC    = c(1.2, -0.8, 2.5, 0.1, 0.9),
-    p_value   = c(0.01, 0.04, 0.001, 0.8, 0.03)
-  )
-
-  # --- 5. Merge symbols back into the results table -------------------------
-  # left_join keeps ALL rows from fly_results.
-  # IDs absent from the reference (e.g. the invalid "FBgn9999999")
-  # will get NA in the Fly.Symbol column – that is expected and fine.
-  fly_annotated <- fly_results |>
-    left_join(
-      gene_reference |> select(FlyBaseID, Fly.Symbol, gene_biotype),
-      by = "FlyBaseID"
-    )
-
-  cat("\nResults annotated with gene symbols (NA = unmapped ID):\n")
-  print(fly_annotated)
-
-  # Tip: check which IDs were not mapped
-  unmapped <- fly_annotated |> filter(is.na(Fly.Symbol))
-  if (nrow(unmapped) > 0) {
-    cat("\nWarning:", nrow(unmapped), "ID(s) could not be mapped:\n")
-    print(unmapped$FlyBaseID)
-  }
-
-}  # end GTF guard
 
 
 cat("\n--- Data_wrangling.R completed successfully ---\n")

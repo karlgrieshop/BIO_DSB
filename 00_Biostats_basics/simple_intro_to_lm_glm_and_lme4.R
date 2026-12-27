@@ -2,9 +2,8 @@
 # 00_Biostats_basics/simple_intro_to_lm_glm_and_lme4.R
 # ============================================================
 # Type     : Reference script
-# Purpose  : Demonstrate how to fit and compare lm(), glm() (Poisson),
-#            and glmer() (lme4) for count response data.
-#            Covers overdispersion detection and model selection via AIC.
+# Purpose  : Introduce lm(), glm(), lmer(), and glmer(), including
+#            approximate overdispersion checks for count models.
 #
 # Audience : Beginner – Intermediate
 #
@@ -25,7 +24,7 @@
 
 # -- 0. Packages -----------------------------------------------
 library(car)   # Anova() for hypothesis testing
-library(lme4)  # glmer() for generalised linear mixed models
+library(lme4)  # lmer() and glmer() for mixed models
 
 
 # ============================================================
@@ -85,7 +84,8 @@ Anova(mod2) # it's not an ANOVA, but you still use Anova() to get results.
 
 # -- Check for overdispersion --
 # Ratio of residual deviance to residual df.
-# Values near 1 are ideal; > ~1.5 suggests overdispersion.
+# Values near 1 suggest dispersion is roughly consistent with the model;
+# substantially larger values can suggest overdispersion.
 summary(mod2)
 # From the summary output:
 #   Null deviance / residual deviance are listed near the bottom.
@@ -110,15 +110,48 @@ mixed.mod2 <- glmer(larvae ~ strain + (1 | obs),
 
 summary(mixed.mod2)
 
-# The original summary-slot calculation failed and did not provide a valid
-# mixed-model overdispersion diagnostic. Choose an appropriate diagnostic
-# for the fitted GLMM rather than treating AIC as a deviance ratio.
+# Approximate GLMM dispersion: Pearson residual sum of squares / residual df.
+# This uses conditional residuals and an approximate degrees of freedom.
+# It is a screening check, not a formal test; observation-level random effects
+# can absorb variation, and singular fits need particular care.
+pearson_chisq <- sum(residuals(mixed.mod2, type = "pearson")^2)
+mixed_residual_df <- df.residual(mixed.mod2)
+od_mixed <- pearson_chisq / mixed_residual_df
+cat("Pearson chi-square:", round(pearson_chisq, 2),
+    "; residual df:", mixed_residual_df, "\n")
+cat("Approximate Pearson dispersion ratio (mixed.mod2):",
+    round(od_mixed, 2), "\n")
+cat("Singular mixed-model fit:", isSingular(mixed.mod2), "\n")
 
 Anova(mixed.mod2) # it's not an ANOVA, but you still use Anova() to get results.
 
 
 # ============================================================
-# 5. Model comparison via AIC
+# 5. Linear mixed model (lmer) — measurements grouped in blocks
+# ============================================================
+# This separate toy dataset represents independent blocks, each containing
+# observations from all three strains. A random intercept allows measurements
+# in the same block to share a block-specific shift.
+
+set.seed(43)
+measurements <- expand.grid(
+  block = factor(seq_len(8)),
+  strain = factor(c("control", "mut_A", "mut_B")),
+  replicate = seq_len(3)
+)
+block_shift <- rnorm(nlevels(measurements$block), mean = 0, sd = 1.5)
+strain_mean <- c(control = 10, mut_A = 11, mut_B = 12)
+measurements$value <- strain_mean[as.character(measurements$strain)] +
+  block_shift[as.integer(measurements$block)] +
+  rnorm(nrow(measurements), mean = 0, sd = 1)
+
+mixed.mod1 <- lmer(value ~ strain + (1 | block), data = measurements)
+summary(mixed.mod1)
+plot(mixed.mod1)  # residuals versus fitted values
+
+
+# ============================================================
+# 6. Model comparison via AIC
 # ============================================================
 # Lower AIC favours relative fit after a complexity penalty, but an AIC
 # difference is not a significance test. Compare likelihoods only when
@@ -136,7 +169,7 @@ print(aic_table)
 
 
 # ============================================================
-# 6. Plot raw data
+# 7. Plot raw data
 # ============================================================
 boxplot(larvae ~ strain, data = data,
         ylab = "Larval count", xlab = "Strain",
@@ -152,7 +185,7 @@ boxplot(larvae ~ strain, data = data,
 
 
 # ============================================================
-# 7. Notes on power / sample size
+# 8. Notes on power / sample size
 # ============================================================
 # To estimate the sample size needed to detect an effect of a given
 # magnitude, wrap the simulation block (section 1) and the model fit
