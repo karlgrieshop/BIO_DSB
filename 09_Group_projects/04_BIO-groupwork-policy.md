@@ -2,21 +2,16 @@
 
 [Group projects](README.md) | [Assessment brief (draft)](03_assessment-brief.md)
 
-This is a student-friendly summary of the **BIO Policy on Teamwork-based
-Assessment**, dated September 2024 in the source. Confirm with the teaching
-team whether it is the current policy and how it applies to this assessment.
+This is a student-friendly explanation of how this module applies the
+**BIO Policy on Teamwork-based Assessment**, based on the September 2024
+policy. The contribution calculation is applied to **every student**, not
+only when a complaint is raised.
 
 ## Teamwork and evidence
 
-The policy's default is that everyone receives the same mark for the group's
-submission. If the team raises a complaint about a member's contribution, the
-policy describes a process for reviewing evidence and potentially reducing
-individual marks.
-
-The [draft assessment brief](03_assessment-brief.md) says individual marks
-will be prorated based on participation, without specifying the complaint
-trigger. Confirm with the teaching team how the current assessment applies
-the policy.
+The group receives a mark for its submission. Each student's mark is then
+calculated using the group's contribution estimates, as described below.
+Students can receive the full group mark or a lower mark, but not a higher one.
 
 Agree a team code of conduct covering participation, communication, respect,
 missed meetings or deadlines, and how to resolve conflicts. Keep meeting
@@ -24,8 +19,6 @@ minutes and attendance records. Under the policy, a complaint should relate
 to the code of conduct and be supported by evidence.
 
 ## How the calculation works
-
-If the process is triggered:
 
 1. The work is assessed to obtain a **team mark**.
 2. Each team member estimates each person's share of the contribution,
@@ -44,9 +37,22 @@ If the process is triggered:
    team mark. If it is **0.8 or less**, the individual mark is the team mark
    multiplied by that factor. There is **no uplift** above the team mark.
 
-The organiser checks for substantial disagreement among the estimates. The
-policy says meeting records can be used as evidence and the team may be
-consulted; it does not define an automatic rule for resolving disagreement.
+## Fairness and disagreement
+
+Each contribution score is an average of the group's estimates, including the
+student's own: a single rating is not a standalone veto. Small differences in
+contribution estimates do not necessarily reduce marks because factors above
+0.8 receive the full group mark.
+
+The organiser checks for substantial disagreement among the estimates and
+reviews the available evidence, such as meeting minutes and attendance
+records; the team may also be consulted. Disagreement prompts review, not an
+automatic decision to drop a rating or apply a particular mark.
+
+An individual rating can still affect the average and, especially near the
+0.8 threshold, may change the calculated mark. If you have concerns about
+unfair or inaccurate ratings, raise them with the teaching team and provide
+any relevant evidence, even if the estimates do not obviously disagree.
 
 ## Worked example
 
