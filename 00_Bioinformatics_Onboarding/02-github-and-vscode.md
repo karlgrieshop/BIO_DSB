@@ -53,7 +53,7 @@ file, screenshot, chat, or repository.** Ask your course team or IT support if
 the approved sign-in method is unclear.
 
 For easier GitHub access from your **local computer**, set up an SSH key when
-you are ready. The [GitHub review](../09_Group_projects/01-github_review.md)
+you are ready. The [GitHub review](../09_Group_projects_{004}/01-github_review.md)
 walks through local SSH and Hali HTTPS authentication. A local GitHub key is
 not a University/Hali login credential.
 

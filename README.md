@@ -32,7 +32,12 @@ identifies materials, not necessarily their chronological order: the tentative
 2026–27 schedule lists read mapping on 9 February and BED overlap on
 11 February. Check the confirmed timetable.
 
-For inspiration, see the [group project ideas](09_Group_projects/).
+## Assessments
+
+- [Group projects {004}](09_Group_projects_{004}/): project ideas, setup and
+  assessment guidance.
+- [In-class test {005}](10_In-class_test_{005}/): test information and
+  practice questions.
 
 ## What we are learning
 

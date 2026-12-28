@@ -88,7 +88,7 @@ guidance explicitly allows it.
 - Enter your UEA password only into the expected secure sign-in prompt. Never
   send it to another person, Copilot, or a command line as part of a command.
 - For GitHub from Hali, see the
-  [HTTPS authentication guide](../09_Group_projects/01-github_review.md#hali-https-and-a-personal-access-token).
+  [HTTPS authentication guide](../09_Group_projects_{004}/01-github_review.md#hali-https-and-a-personal-access-token).
   Prefer entering your token at Git's interactive prompt. The historical
   token-in-remote method exposes credentials in Git configuration and
   potentially in terminal history; the guide explains its risks.
@@ -102,6 +102,6 @@ If Hali is not available for your activity yet, continue with the pages that
 do not require it and ask the module team about the current arrangement.
 
 For recommended GitHub SSH setup on your **local** computer, see the
-[GitHub review](../09_Group_projects/01-github_review.md#local-computer-ssh-key).
+[GitHub review](../09_Group_projects_{004}/01-github_review.md#local-computer-ssh-key).
 This is not a Hali login method and does not replace UEA's current HPC
 instructions.
