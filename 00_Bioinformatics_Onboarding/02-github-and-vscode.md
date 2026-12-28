@@ -52,11 +52,10 @@ approved credential manager. **Do not put a password or token in a command,
 file, screenshot, chat, or repository.** Ask your course team or IT support if
 the approved sign-in method is unclear.
 
-If you later want password-free GitHub access from your **local computer**, you
-can optionally set up an SSH key by following
-[GitHub's official SSH key guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
-This is not required for the steps above, and a local GitHub key is not a
-University/Hali login credential.
+For easier GitHub access from your **local computer**, set up an SSH key when
+you are ready. The [GitHub review](../09_Group_projects/01-github_review.md)
+walks through local SSH and Hali HTTPS authentication. A local GitHub key is
+not a University/Hali login credential.
 
 ## A simple mental model
 

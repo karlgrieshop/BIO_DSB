@@ -1,91 +1,93 @@
-# Reproductive_Fst workflow instructions
+# BIO-7051B teaching repository
 
-## Scientific and coding safeguards
+## Purpose and audience
 
-- Work conservatively on scientific code and analyses. Do not change core
-  analytical logic, statistical definitions, sample grouping, biological
-  contrasts or interpretation without explicit approval.
-- Preserve the order of the 28 sperm/egg BAMs. Treat
-  `03_Popoolation2/outputs/bam_file_order.txt` as authoritative and verify it
-  before CMH or BayPass interpretation.
-- Preserve provenance when data are merged across studies: make input sources,
-  matched universes, filters, exclusions, numerators and denominators explicit.
-- Prefer existing project conventions for Fisher's exact enrichment tests,
-  two-sample permutation tests, bootstrap means and confidence intervals.
-  If a convention is statistically inappropriate, explain the issue and use
-  the least disruptive correct fix only after approval.
-- Do not compare groups across mismatched universes or assay backgrounds
-  without clearly stating the consequence.
-- Prefer auditable intermediate tables and explicit repository-relative paths.
-  Keep READMEs and necessary inline comments accurate, minimal and
-  reviewer-friendly.
-- Avoid new languages, frameworks or data formats unless the existing project
-  style clearly justifies them.
+- This repository brings the Data Science and Bioinformatics MSc module
+  together as a navigable GitHub repository of workshop guides and code.
+  Students range from complete beginners to aspiring bioinformaticians.
+- Support computational thinking, reproducibility, ethical conduct and clear
+  communication alongside practical bioinformatics. Explain unfamiliar
+  terms, commands, paths and expected outputs without assuming prior knowledge.
+  Encourage students to inspect and understand AI suggestions and results.
+- Keep guides approachable and self-contained, with clear prerequisites,
+  objectives and links. Preserve opportunities for students to think, try and
+  troubleshoot; do not silently turn an exercise into a completed answer.
+- The `00_Biostats_basics/` material is an optional future reference, not a
+  workshop or required pre-work; its content is not on the module's final test.
+  Do not expand its scope or imply it is assessed without approval.
 
-## Local development and analysis
+## Maintaining teaching materials
 
-- Develop, review and version-control code locally. Keep large inputs, HPC
-  outputs and exploratory work untracked unless the project explicitly tracks
-  them.
-- Run local R/RStudio analyses only after their required HPC outputs have been
-  copied into the same relative paths in the local clone. Use the tracked local
-  scripts and stage READMEs as the source of truth.
-- When creating a script that generates large data files, add its generated
-  input/output paths to `.gitignore`, retaining tracked `.gitkeep` placeholders
-  where needed. If generated HPC outputs are direct inputs to local R analysis,
-  document the explicit repository-relative files to transfer into the local
-  clone.
-- Do not automate, capture, request or expose passwords. When transferring
-  selected HPC outputs to the local machine, provide a user-run `scp` command
-  with explicit source and destination paths; the user enters their password
-  interactively.
+- Make focused changes that respect each workshop's learning objectives,
+  instructor-provided material and existing style. Keep Markdown navigation,
+  scripts, paths and prerequisites consistent. Leave placeholder workshops
+  alone unless asked to populate them.
+- Do not change core analytical logic, statistical definitions, sample
+  grouping, biological contrasts or interpretation without explicit approval.
+  If something is incorrect or unclear, explain its consequence and propose
+  the least disruptive correction; distinguish a code error from a change in
+  scientific method.
+- Preserve source attribution and licence notices. Do not remove existing
+  author credits or contact information. Avoid adding instructor names to
+  ordinary guidance or navigation: teaching responsibilities can change.
+- Clearly distinguish supplied, simulated and external data; record relevant
+  inputs, reference versions, sample order, filters and outputs. When reporting
+  results, give the relevant counts and denominators. Do not compare mismatched
+  assay backgrounds or study universes without explaining the consequence.
+- Use standard, established bioinformatics tools where appropriate, and
+  document versions, parameters and working directories. Preserve existing
+  statistical conventions unless inappropriate; explain the issue and obtain
+  approval before changing a scientific method.
+- Avoid unnecessary new languages, frameworks and file formats. Keep comments
+  and READMEs accurate and concise. Check local links and run relevant,
+  appropriately scoped tests after changes; state what could not be verified.
 
-## HPC execution and troubleshooting
+## Data, privacy and local work
 
-- Keep workflows runnable and reviewable by expert scientists: normal job
-  submission should be `sbatch path/to/script.sh` from the repository root.
-  Put resource requests, job names and log paths in `#SBATCH` headers;
-  put dataset paths and scientific settings in a clearly labelled script
-  configuration section, not long submission-time environment overrides.
-- Follow existing SLURM script conventions. Prefer a short, annotated
-  dataset-specific entry script calling shared analytical code over copying
-  analysis logic or introducing a configuration framework. Explain purpose,
-  inputs, outputs and the one-line command succinctly in the stage README.
-  Keep exploratory workflows visibly labelled and separate from production;
-  do not promote them or change scientific defaults without approval.
-- Run SLURM commands from the repository root. Check Git state, reference and
-  annotation versions, inputs, outputs, modules/executables, and existing
-  SLURM stdout/stderr before changing scripts or submitting jobs.
-- Request a valid SLURM partition only when necessary; never select a compute
-  node unless the user explicitly directs it. Let SLURM allocate the node.
-- Do not delete, overwrite or regenerate an existing result without explicit
-  approval. Prefer explicit failures and clear diagnostics over guessed fixes.
-- Retain failed SLURM stdout/stderr while a replacement is being diagnosed.
-  After a replacement job has completed successfully and its expected outputs
-  are verified, remove only the superseded failed-job logs when approved by the
-  user. Keep the successful job's logs and record a durable failure cause when
-  it informs future execution.
-- Use the tracked `04_BayPass/scripts/` workflow, not ignored legacy BayPass
-  scripts or historical matrices. Build neutral fourfold sites only from a
-  GFF3 matching the exact mapping reference; build matrices from
-  `CMH_test.sync`; and validate all 28-value pool-size, contrast and covariate
-  vectors against the authoritative BAM order. Do not assume pool sizes are
-  all 5,000 or that historical covariate order is correct.
-- Record durable, reproducible HPC findings in tracked documentation only.
+- Develop and review changes locally where possible. Do not assume access to
+  UEA services, teaching datasets or an HPC cluster. Confirm current account,
+  VPN, software and shared-path details rather than inventing them.
+- Never request, capture, expose or commit passwords, tokens or private keys.
+  Do not put credentials in commands, URLs, scripts, logs or AI prompts.
+  Follow university data policies; do not upload sensitive, personal or
+  unpublished data to GitHub or AI services without authorisation.
+- Keep large inputs, generated HPC outputs and exploratory work untracked
+  unless explicitly intended for the repository. Do not modify or regenerate
+  unrelated outputs. `side/` is Git-ignored optional material: do not assume
+  it is available in a clone or make it tracked without explicit approval.
+- Make data handoffs explicit: document required inputs, relative paths and
+  which outputs need transferring for local R analysis. Where transfer is
+  needed, provide a user-run `scp` command with explicit source and
+  destination paths; passwords are entered interactively, never automated.
 
-## SLURM submission protocol
+## HPC and SLURM safeguards
 
-Before submitting any SLURM job, present the exact command, required inputs and
-paths, expected outputs, biological/sample-order assumptions, and remaining
-uncertainty. Do not submit until the user explicitly approves that specific
-command.
+- Keep scripts readable and suitable for learners to adapt. Put resource
+  requests and log paths in `#SBATCH` headers, and inputs and scientific
+  settings in a clearly identified configuration section. Explain the
+  working directory, inputs, outputs and submission command in the guide.
+- Prefer submission from the repository root where the workshop supports it;
+  otherwise follow the workshop's documented working directory. Do not assume
+  a batch script runs from its original file location: SLURM may execute a
+  spool copy. Ensure log directories exist before submission.
+- Before changing or submitting a job, check the relevant Git state,
+  reference versions, inputs, outputs, software, resource requests and existing
+  logs. Do not guess unavailable paths, partitions or modules. Let SLURM
+  allocate compute nodes unless the user explicitly requests a particular node.
+- Never delete, overwrite or regenerate existing results without explicit
+  approval. Keep failed logs while diagnosing problems; remove superseded logs
+  only after a successful replacement and explicit approval. Avoid deleting
+  existing environments or intermediate data as an implicit setup step.
 
-After submitting an approved job, perform only the initial confirmation that
-SLURM accepted it and that it is pending allocation or running, using `squeue`
-and, when useful, `sacct`. Report that initial state, then stop monitoring and
-call the task complete. The user receives SLURM email notifications and will
-return to request inspection when the job completes or fails.
+### Submission and monitoring protocol
 
-Do not continuously monitor submitted jobs, inspect terminal logs, submit
-dependent stages, overwrite results or regenerate outputs unless the user
-explicitly requests that follow-up work.
+Before submitting **any** SLURM job, present the exact command, required
+inputs and paths, expected outputs, relevant biological and sample-order
+assumptions, and remaining uncertainty. Submit only after the user explicitly
+approves that specific command.
+
+After an approved submission, check only that SLURM accepted it and that it is
+pending or running, using `squeue` and, if useful, `sacct`. Report that initial
+state and stop. Do not continuously monitor, inspect job logs, submit dependent
+jobs or regenerate results unless the user explicitly requests that follow-up.
+Do not assume email notifications are configured.

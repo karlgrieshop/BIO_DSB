@@ -55,8 +55,10 @@ instructions rather than assuming these commands apply unchanged.
 
 Stop before trying to fix it. Read the message, check `git status`, and ask
 for help. Do not use `git push --force`, `git reset --hard`, or deletion
-commands as a routine fix: they can discard work or overwrite history. Never
-put a token in a remote URL or commit credentials.
+commands as a routine fix: they can discard work or overwrite history. Avoid
+putting a token in a remote URL, where it can be exposed; never commit
+credentials. See the [authentication guide](../09_Group_projects/01-github_review.md)
+for local SSH and Hali HTTPS access.
 
 For current Git guidance, see
 [GitHub's Git documentation](https://docs.github.com/en/get-started/using-git/about-git)
